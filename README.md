@@ -40,7 +40,7 @@ Le variabili `VITE_` sono incorporate nella build. La configurazione Vite rifiut
 2. In **Authentication → Sign In / Providers**, abilita il provider **Email** e lascia attiva la conferma dell’indirizzo.
 3. In **Authentication → URL Configuration**, imposta come **Site URL** l’indirizzo pubblico dell’app con la barra finale. Aggiungi anche gli indirizzi effettivamente usati alla lista **Redirect URLs**.
 
-   - Produzione → `https://<proprietario>.github.io/ScadenzaAuto/`
+   - Produzione → `https://tonyuxweb.github.io/scadenzaauto/`
    - Sviluppo → `http://localhost:5173/ScadenzaAuto/`
    - Anteprima locale, se usata → `http://localhost:4173/ScadenzaAuto/`
 
@@ -53,11 +53,11 @@ Il bucket accetta PDF, JPEG, PNG e WEBP fino a 10 MiB. Un oggetto corrisponde a 
 
 ## Pubblicazione su GitHub Pages
 
-1. Crea un repository GitHub pubblico chiamato esattamente `ScadenzaAuto`, con branch principale `main`. Pubblica i sorgenti includendo [il workflow](.github/workflows/deploy.yml).
+1. Pubblica i sorgenti sul branch `main` del repository GitHub pubblico, includendo [il workflow](.github/workflows/deploy.yml).
 2. Apri **Settings → Secrets and variables → Actions → Variables** e crea `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`.
 3. Da **Settings → Pages → Build and deployment** scegli **GitHub Actions** come sorgente.
 4. Configura l’URL di Pages nel progetto Supabase. Il primo push su `main` dopo la configurazione attiva i test e il deploy. Puoi anche avviare il workflow dalla scheda **Actions**.
-5. Quando il deploy è passato, apri `https://<proprietario>.github.io/ScadenzaAuto/`. Accedi, visita ad esempio `#/automobili` e ricarica la pagina. Il server riceve sempre il percorso di base `/ScadenzaAuto/` e React Router legge la parte dopo `#`.
+5. Quando il deploy è passato, apri `https://tonyuxweb.github.io/scadenzaauto/`. Il workflow usa il percorso indicato da GitHub Pages per compilare gli asset. Per verificare la navigazione, accedi, visita ad esempio `#/automobili` e ricarica la pagina.
 
 Per vedere la build in locale, esegui `npm run build` e `npm run preview`, poi apri [http://localhost:4173/ScadenzaAuto/](http://localhost:4173/ScadenzaAuto/).
 

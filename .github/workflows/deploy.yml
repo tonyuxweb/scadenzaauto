@@ -46,15 +46,17 @@ jobs:
           node-version: '24'
           cache: npm
       - uses: actions/configure-pages@v5
+        id: pages
       - run: npm ci
       - name: Build per GitHub Pages
         env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
         run: |
           : "${VITE_SUPABASE_URL:?Imposta VITE_SUPABASE_URL nelle variabili del repository}"
           : "${VITE_SUPABASE_ANON_KEY:?Imposta VITE_SUPABASE_ANON_KEY nelle variabili del repository}"
-          npm run build
+          npm run build -- --base "${PAGES_BASE_PATH%/}/"
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
