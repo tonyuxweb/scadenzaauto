@@ -38,13 +38,13 @@ test('protegge le pagine, gestisce un errore di login, conserva la sessione ed e
 })
 
 test('invia registrazione e recupero, gestisce i link di verifica e ripristino', async ({ page }) => {
-  const api = await mockSupabase(page)
+  const api = await mockSupabase(page, { readDelayMs: 600 })
   await goTo(page, '/registrazione')
   await page.getByLabel('Nome completo').fill('Utente di test')
   await page.getByLabel('Email', { exact: true }).fill(email)
   await page.getByLabel('Password (almeno 8 caratteri)').fill(password)
   await page.getByRole('button', { name: 'Registrati' }).click()
-  await expect(page.getByRole('status')).toContainText('verificare il tuo indirizzo email')
+  await expect(page.getByRole('status').filter({ hasText: 'verificare il tuo indirizzo email' })).toBeVisible()
   expect(api.authRequests.at(-1).redirect).toMatch(/\/ScadenzaAuto\/$/)
   expect(api.authRequests.at(-1).body.data.full_name).toBe('Utente di test')
 
@@ -55,7 +55,7 @@ test('invia registrazione e recupero, gestisce i link di verifica e ripristino',
   await expect(page.getByRole('heading', { name: 'Recupera password' })).toBeVisible()
   await page.getByLabel('Email', { exact: true }).fill(email)
   await page.getByRole('button', { name: 'Invia link' }).click()
-  await expect(page.getByRole('status')).toContainText('riceverai un’email')
+  await expect(page.getByRole('status').filter({ hasText: 'riceverai un’email' })).toBeVisible()
   expect(api.authRequests.at(-1).redirect).toMatch(/\/ScadenzaAuto\/$/)
 
   await page.goto(`${base}?callback=recovery#${recoveryHash()}`)
@@ -67,13 +67,13 @@ test('invia registrazione e recupero, gestisce i link di verifica e ripristino',
   await expect(page.getByRole('alert')).toHaveText('Le password non coincidono.')
   await page.getByLabel('Conferma la password').fill('PasswordNuova!')
   await page.getByRole('button', { name: 'Salva password' }).click()
-  await expect(page.getByRole('status')).toContainText('Password aggiornata.')
+  await expect(page.getByRole('status').filter({ hasText: 'Password aggiornata.' })).toBeVisible()
   expect(api.authRequests.at(-1).body.password).toBe('PasswordNuova!')
   expect(api.unexpected).toEqual([])
 })
 
 test('crea un’auto, normalizza la targa, aggiorna la scheda e conferma l’eliminazione', async ({ page }) => {
-  const api = await mockSupabase(page)
+  const api = await mockSupabase(page, { readDelayMs: 600 })
   await login(page)
   await page.getByRole('link', { name: 'Aggiungi automobile' }).first().click()
   const dialog = page.getByRole('dialog')
@@ -83,7 +83,7 @@ test('crea un’auto, normalizza la targa, aggiorna la scheda e conferma l’eli
   await dialog.getByLabel('Anno di immatricolazione').fill('2021')
   await dialog.getByLabel('Alimentazione').selectOption('Benzina')
   await dialog.getByRole('button', { name: 'Salva', exact: true }).click()
-  await expect(page.getByRole('status')).toContainText('Automobile aggiunta.')
+  await expect(page.getByRole('status').filter({ hasText: 'Automobile aggiunta.' })).toBeVisible()
   await expect(page.getByText('AA123BB', { exact: true })).toBeVisible()
   await page.getByRole('link', { name: 'Scheda auto' }).click()
   await page.getByRole('button', { name: 'Modifica Fiat Panda' }).click()
@@ -92,7 +92,7 @@ test('crea un’auto, normalizza la targa, aggiorna la scheda e conferma l’eli
   await expect(page.getByText('Blu', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Elimina Fiat Panda' }).click()
   await dialog.getByRole('button', { name: 'Elimina', exact: true }).click()
-  await expect(page.getByRole('status')).toContainText('Automobile eliminata.')
+  await expect(page.getByRole('status').filter({ hasText: 'Automobile eliminata.' })).toBeVisible()
   expect(api.records.cars).toHaveLength(0)
   expect(api.unexpected).toEqual([])
 })
@@ -149,7 +149,7 @@ test('carica, apre e scarica un PDF, poi rimuove il file eliminando l’auto', a
       name: 'Libretto.pdf', mimeType: 'application/pdf', buffer: Buffer.from(api.pdf),
     })
     await dialog.getByRole('button', { name: 'Salva', exact: true }).click()
-    await expect(page.getByRole('status')).toContainText('Documento caricato.')
+    await expect(page.getByRole('status').filter({ hasText: 'Documento caricato.' })).toBeVisible()
   }
   await upload('Libretto')
   expect(api.files.size).toBe(1)
@@ -167,7 +167,7 @@ test('carica, apre e scarica un PDF, poi rimuove il file eliminando l’auto', a
 
   await page.getByRole('button', { name: 'Elimina Libretto', exact: true }).click()
   await dialog.getByRole('button', { name: 'Elimina', exact: true }).click()
-  await expect(page.getByRole('status')).toContainText('Documento eliminato.')
+  await expect(page.getByRole('status').filter({ hasText: 'Documento eliminato.' })).toBeVisible()
   expect(api.files.size).toBe(0)
   expect(api.records.documents).toHaveLength(0)
   await upload('Copertura assicurativa')
@@ -175,7 +175,7 @@ test('carica, apre e scarica un PDF, poi rimuove il file eliminando l’auto', a
   await goTo(page, `/automobili/${api.car.id}`)
   await page.getByRole('button', { name: 'Elimina Fiat 500' }).click()
   await dialog.getByRole('button', { name: 'Elimina', exact: true }).click()
-  await expect(page.getByRole('status')).toContainText('Automobile eliminata.')
+  await expect(page.getByRole('status').filter({ hasText: 'Automobile eliminata.' })).toBeVisible()
   expect(api.files.size).toBe(0)
   expect(api.records.documents).toHaveLength(0)
   expect(api.unexpected).toEqual([])

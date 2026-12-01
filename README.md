@@ -1,5 +1,7 @@
 # ScadenzaAuto
 
+[Apri ScadenzaAuto su GitHub Pages](https://tonyuxweb.github.io/scadenzaauto/)
+
 ScadenzaAuto è un’app personale per organizzare automobili, scadenze, manutenzioni, spese e documenti. L’interfaccia è in italiano e si adatta a computer, tablet e smartphone. Le scadenze sono consultabili nell’applicazione. Le email sono limitate ai flussi di verifica dell’indirizzo e recupero password di Supabase Auth. L’applicazione non usa servizi di intelligenza artificiale.
 
 Il frontend usa React, JavaScript, Vite, React Router, Lucide e Recharts. Supabase gestisce PostgreSQL, autenticazione e Storage. GitHub Pages serve la build statica. Il progetto può essere configurato con i piani gratuiti di Supabase e GitHub Pages, entro le rispettive quote.

@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { setTimeout as delay } from 'node:timers/promises'
 
 const user = { id: 'a0000000-0000-4000-8000-000000000000', email: 'test@example.test', user_metadata: {}, aud: 'authenticated', role: 'authenticated' }
 const car = {
@@ -14,7 +15,7 @@ export function recoveryHash(type = 'recovery') {
   return new URLSearchParams({ type, access_token: accessToken, refresh_token: 'test-refresh', token_type: 'bearer', expires_in: 3600 }).toString()
 }
 
-export async function mockSupabase(page, { seedCar = false } = {}) {
+export async function mockSupabase(page, { seedCar = false, readDelayMs = 0 } = {}) {
   const records = { cars: seedCar ? [{ ...car }] : [], expirations: [], maintenance: [], expenses: [], documents: [] }
   const files = new Set()
   const authRequests = []
@@ -46,6 +47,7 @@ export async function mockSupabase(page, { seedCar = false } = {}) {
         const matching = (item) => ['id', 'car_id'].every((key) => !url.searchParams.has(key) || url.searchParams.get(key) === `eq.${item[key]}`)
         const single = request.headers().accept?.includes('vnd.pgrst.object')
         if (method === 'GET') {
+          if (readDelayMs) await delay(readDelayMs)
           const rows = items.filter(matching)
           return json(single ? rows[0] ?? null : rows)
         }
