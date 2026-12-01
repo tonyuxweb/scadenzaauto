@@ -4,6 +4,7 @@ ScadenzaAuto è un’app personale per organizzare automobili, scadenze, manuten
 
 Il frontend usa React, JavaScript, Vite, React Router, Lucide e Recharts. Supabase gestisce PostgreSQL, autenticazione e Storage. GitHub Pages serve la build statica. Il progetto può essere configurato con i piani gratuiti di Supabase e GitHub Pages, entro le rispettive quote.
 
+
 ## Avvio in locale
 
 1. Installa Node.js 22.12 o successivo. Il workflow usa Node.js 24.
